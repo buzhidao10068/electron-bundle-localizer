@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic example rules. Replace these with strings from a bundle you are authorized to modify.",
+  "rules": [
+    {
+      "source": "example.greeting",
+      "replacement": "example.localizedGreeting",
+      "file": "renderer.js",
+      "group": "demo"
+    },
+    {
+      "source": "example.windowTitle",
+      "replacement": "example.localizedWindowTitle",
+      "file": "main.js",
+      "group": "demo"
+    }
+  ]
+}
