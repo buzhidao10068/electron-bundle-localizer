@@ -11,6 +11,14 @@ from typing import Any
 from .core import DictionaryError, analyze_rules, apply_rules, decode_bundle, load_dictionary, report_json, sha256
 
 
+def _write_stdout(text: str) -> None:
+    """Write JSON using UTF-8 when the active stream supports reconfiguration."""
+    reconfigure = getattr(sys.stdout, "reconfigure", None)
+    if reconfigure is not None:
+        reconfigure(encoding="utf-8")
+    sys.stdout.write(text)
+
+
 def _aliases(left: Path, right: Path) -> bool:
     """Return whether two paths name the same location, including hard links."""
     if left.resolve(strict=False) == right.resolve(strict=False):
@@ -129,7 +137,7 @@ def run(args: argparse.Namespace) -> int:
     if report_path:
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(serialized, encoding="utf-8", newline="\n")
-    print(serialized, end="")
+    _write_stdout(serialized)
     return 0
 
 
